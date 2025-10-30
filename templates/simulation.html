@@ -7,7 +7,6 @@
 
   <!-- jQuery & Bootstrap -->
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <!-- 你原本用的是 BS 5.3.3，保留即可 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
   <!-- 全站字體：思源宋體（Noto Serif TC）-->
@@ -17,7 +16,6 @@
   <link rel="stylesheet" href="\static\style.css">
 
   <style>
-    /* ===== 1) 主題色票 ===== */
     :root{
       --primary:#043b8f;
       --primary-dark:#02347e;
@@ -25,8 +23,6 @@
       --secondary:#0b1f33;
       --ink:#0f172a;
     }
-
-    /* ===== 2) 排版與背景 ===== */
     html,body{height:100%;}
     body{
       display:flex;
@@ -37,7 +33,6 @@
       margin:0;
       background:transparent;
     }
-    /* 背景動畫 */
     body::before{
       content:"";
       position:fixed; inset:0;
@@ -48,172 +43,69 @@
     }
     @keyframes bgZoom{from{transform:scale(1);}to{transform:scale(1.15);}}
 
-    h1,h2,h3,h4,h5,h6{
-      font-family:'Noto Serif TC',serif;
-      font-weight:700;
-    }
+    h1,h2,h3,h4,h5,h6{ font-weight:700; }
 
-    /* ===== 3) 卡片容器 ===== */
     .card-wrapper{
       background:rgba(255,255,255,.94);
       border-radius:.8rem;
       box-shadow:0 10px 30px rgba(0,0,0,.05);
       padding:2rem 2rem 2.5rem;
-      max-width:1100px;     /* 主卡片寬度 */
-      width:100%;
+      max-width:1100px; width:100%;
       margin:3rem auto;
     }
 
-    .stock-info h1{
-      font-size:1.6rem;
-      color:var(--primary);
-      margin-bottom:.5rem;
-      text-align:center;
-    }
-    .stock-info h3{
-      font-size:1.1rem;
-      margin:.25rem 0;
-      text-align:center;
-    }
+    .stock-info h1{ font-size:1.6rem; color:var(--primary); margin-bottom:.5rem; text-align:center; }
+    .stock-info h3{ font-size:1.1rem; margin:.25rem 0; text-align:center; }
 
-    /* ===== 4) 走勢圖區 ===== */
-    .chart-wrapper{
-      margin-top:0.5rem;
-      text-align:center;
-    }
+    .chart-wrapper{ margin-top:.5rem; text-align:center; }
     #stock_chart{
-      max-width:100%;
-      height:auto;
-      border-radius:.5rem;
-      box-shadow:0 6px 18px rgba(0,0,0,.06);
-      background:#fff;
+      max-width:100%; height:auto; border-radius:.5rem;
+      box-shadow:0 6px 18px rgba(0,0,0,.06); background:#fff;
     }
-
-    /* ===== 5) 按鈕列（移除全域布局，避免影響桌機右側直欄）===== */
-    /* 原本的 .button-container 全域布局註解化，改由行動版覆寫控制 */
-    /* .button-container{ display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; margin-top:1rem; } */
+    /* 保留桌機的原始按鈕排版（右側直向），不在這裡設定容器 layout */
 
     .button-simulation{
-      appearance:none;
-      -webkit-appearance:none;
-      -moz-appearance:none;
-      padding:.6rem 1.25rem;
-      border-radius:2rem;
-      border:1.5px solid var(--primary);
-      background:#fff;
-      color:var(--primary);
-      font-weight:700;
-      transition:background .2s ease, color .2s ease, box-shadow .2s ease, transform .05s ease;
-      cursor:pointer;
-      box-shadow:none !important;
-      outline:none !important;
+      appearance:none; -webkit-appearance:none; -moz-appearance:none;
+      padding:.6rem 1.25rem; border-radius:2rem;
+      border:1.5px solid var(--primary); background:#fff; color:var(--primary);
+      font-weight:700; transition:.2s ease;
+      cursor:pointer; box-shadow:none !important; outline:none !important;
     }
-    .button-simulation:hover{
-      background:var(--primary);
-      color:#fff;
-      box-shadow:0 8px 16px rgba(4,59,143,.18);
-      transform:translateY(-1px);
-    }
-    .button-simulation:active,
-    .button-simulation:focus{
-      background:var(--primary);
-      color:#fff;
-      border-color:var(--primary);
-      box-shadow:none !important;
-      outline:none !important;
-    }
+    .button-simulation:hover{ background:var(--primary); color:#fff; box-shadow:0 8px 16px rgba(4,59,143,.18); transform:translateY(-1px); }
+    .button-simulation:active,.button-simulation:focus{ background:var(--primary); color:#fff; border-color:var(--primary); }
 
-    /* ===== 6) Loading & AI 結果卡 ===== */
-    #loading{
-      display:none;
-      text-align:center;
-      margin-top:15px;
-    }
-    #loading p{margin-top:10px; font-weight:bold; color:#004B97;}
+    #loading{ display:none; text-align:center; margin-top:15px; }
+    #loading p{ margin-top:10px; font-weight:bold; color:#004B97; }
 
     #ai_result{
-      display:none;
-      background-color:#fff;
-      padding:15px;
-      margin-top:20px;
-      border-radius:10px;
-      box-shadow:0 0 10px rgba(0,0,0,0.1);
-      width:100%;
-      max-width:900px;
-      margin-left:auto; margin-right:auto; /* 置中 */
-      text-align:left;
-      white-space:pre-line; /* 保留換行 */
+      display:none; background-color:#fff; padding:15px; margin-top:20px;
+      border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1);
+      width:100%; max-width:900px; margin-left:auto; margin-right:auto; text-align:left; white-space:pre-line;
     }
 
-    /* ===== 7) 左上角 Home 按鈕 ===== */
     .btn-home{
-      position:fixed;
-      top:20px; left:20px;
-      display:inline-block;
-      text-decoration:none;
-      font-weight:700;
-      padding:.6rem 1.25rem;
-      border-radius:999px;
-      border:1.5px solid var(--primary);
-      background:#fff;
-      color:var(--primary);
-      transition:background .2s ease, color .2s ease, box-shadow .2s ease, transform .05s ease;
-      z-index:1000;
-      -webkit-tap-highlight-color: transparent;
+      position:fixed; top:20px; left:20px; z-index:1000;
+      text-decoration:none; font-weight:700; padding:.6rem 1.25rem; border-radius:999px;
+      border:1.5px solid var(--primary); background:#fff; color:var(--primary);
+      transition:.2s ease; -webkit-tap-highlight-color:transparent;
     }
-    .btn-home:hover{
-      background:var(--primary);
-      color:#fff;
-      box-shadow:0 8px 16px rgba(4,59,143,.18);
-      transform:translateY(-1px);
-    }
-    .btn-home:focus, .btn-home:active{
-      outline:none !important;
-      box-shadow:none !important;
-      border-color:var(--primary) !important;
-      background:var(--primary);
-      color:#fff;
-    }
+    .btn-home:hover{ background:var(--primary); color:#fff; box-shadow:0 8px 16px rgba(4,59,143,.18); transform:translateY(-1px); }
+    .btn-home:focus,.btn-home:active{ outline:none !important; box-shadow:none !important; border-color:var(--primary) !important; background:var(--primary); color:#fff; }
 
-    /* ===== 8) 下方教學區（桌機版保持不變）===== */
     .edu-section{
       background:rgba(255,255,255,.94);
       border-radius:.8rem;
       box-shadow:0 10px 30px rgba(0,0,0,.05);
       padding:1.5rem;
-      max-width:1100px;
-      width:100%;
+      max-width:1100px; width:100%;
       margin:0 auto 3rem auto;
     }
-    .edu-section h1{
-      font-size:1.5rem;
-      color:var(--primary);
-      text-align:center;
-      margin-bottom:.5rem;
-    }
-    .edu-section h2{
-      font-size:1.25rem;
-      color:var(--primary);
-      margin-top:1rem;
-      margin-bottom:.5rem;
-    }
-    .edu-section table{
-      width:100%;
-      background:#fff;
-      border:1px solid #e6ecf3;
-      border-collapse:collapse;
-    }
-    .edu-section td, .edu-section th{
-      border:1px solid #e6ecf3;
-      padding:.75rem;
-      vertical-align:top;
-    }
-    .edu-section img{
-      max-width:100%;
-      height:auto;
-    }
-  
-/* 圓形「?」重看教學按鈕（固定右上） */
+    .edu-section h1{ font-size:1.5rem; color:var(--primary); text-align:center; margin-bottom:.5rem; }
+    .edu-section h2{ font-size:1.25rem; color:var(--primary); margin-top:1rem; margin-bottom:.5rem; }
+    .edu-section table{ width:100%; background:#fff; border:1px solid #e6ecf3; border-collapse:collapse; }
+    .edu-section td, .edu-section th{ border:1px solid #e6ecf3; padding:.75rem; vertical-align:top; }
+    .edu-section img{ max-width:100%; height:auto; }
+
 .tut-help{
   position:fixed; top:18px; right:18px; z-index:1001;
   width:42px; height:42px; border-radius:999px; border:0;
@@ -223,85 +115,114 @@
   box-shadow:0 6px 16px rgba(0,0,0,.14);
 }
 .tut-help:hover{ background:#fff; }
-.tut-help:focus{ outline:none }
-.tut-help:focus-visible{ box-shadow:0 0 0 3px rgba(4,59,143,.25), 0 6px 16px rgba(0,0,0,.14); }
-/* iPhone 瀏海安全區 */
-@supports(padding:env(safe-area-inset-right)){
-  .tut-help{ right:calc(14px + env(safe-area-inset-right)); top:calc(14px + env(safe-area-inset-top)); }
-}
 
-/* ===== Mobile-only overrides: 不影響桌機 ===== */
+/* ===== Mobile (<=576px) only ===== */
 @media (max-width: 576px){
   .container{ padding-left:14px; padding-right:14px; }
   .card-wrapper{ margin:1rem auto; padding:1rem; }
 
-  /* 擴充股票資訊可讀性 */
+  /* 股票資訊更好讀 */
   .stock-info{ text-align:left; }
-  .stock-info h1,
-  .stock-info h3{
-    font-size:1rem;
-    line-height:1.5;
-    word-break:break-word;
-    overflow-wrap:anywhere;
-    margin:.25rem 0;
-  }
+  .stock-info h1, .stock-info h3{ font-size:1rem; line-height:1.5; word-break:break-word; overflow-wrap:anywhere; margin:.25rem 0; }
 
-  /* 圖片100%寬 */
+  /* 圖片滿版 */
   #stock_chart{ width:100%; height:auto; border-radius:.6rem; }
 
-  /* 按鈕移至圖下方，兩欄網格，填滿寬度 */
+  /* 強制按鈕到圖下方，置中兩欄 */
+  .chart-wrapper{ display:flex !important; flex-direction:column !important; align-items:stretch !important; }
   .chart-wrapper .button-container{
+    order:2 !important;
+    width:100% !important;
     display:grid !important;
-    grid-template-columns: 1fr 1fr;
-    gap:.5rem .6rem;
-    margin-top:.75rem;
-    justify-items:stretch;
+    grid-template-columns: repeat(2, minmax(0, 160px)) !important;
+    justify-content:center !important;   /* 整個2欄網格置中 */
+    justify-items:stretch !important;
+    gap:.5rem .6rem; margin-top:.75rem !important;
   }
+  .chart-wrapper #stock_chart{ order:1 !important; }
+
   .chart-wrapper .button-container .button-simulation{
-    width:100%;
-    padding:.6rem 1rem;
+    width:100% !important;
+    max-width:200px;          /* 每顆不會貼邊 */
+    padding:.6rem 1rem !important;
+    margin:0 auto;            /* 每顆在格子中置中 */
   }
 
-  /* 教學表格：加上外層捲動容器的視覺 */
-  .table-scroll{
-    overflow-x:auto;
-    -webkit-overflow-scrolling:touch;
-    border:1px solid #e6ecf3;
-    border-radius:.5rem;
-    background:#fff;
+  /* 讓「結算與AI分析」置中且占滿一列 */
+  #ai_analysis_btn{
+    grid-column: 1 / -1 !important;
+    justify-self:center !important;
+    max-width:320px;
   }
-  .table-scroll table{
-    min-width:720px;
-  }
+
+  /* K線表格可橫向滑動 */
+  .table-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid #e6ecf3; border-radius:.5rem; background:#fff; }
+  .table-scroll table{ min-width:720px; }
 }
   
-/* === Mobile fix: force buttons under the K-line chart === */
+/* === Mobile centering fix v5: force true centering and clear floats === */
 @media (max-width: 576px){
   .chart-wrapper{
     display:flex !important;
     flex-direction:column !important;
     align-items:stretch !important;
-  }
-  #stock_chart{
-    order:1 !important;
-    width:100% !important;
-    height:auto !important;
-    float:none !important;
-    margin:0 !important;
+    text-align: initial !important; /* avoid inline centering side effects */
   }
   .chart-wrapper .button-container{
-    order:2 !important;
     float:none !important;
     width:100% !important;
     display:grid !important;
-    grid-template-columns: 1fr 1fr;
-    gap:.5rem .6rem;
-    margin-top:.75rem !important;
-    justify-items:stretch !important;
+    grid-template-columns: repeat(2, minmax(140px, 1fr)) !important;
+    justify-content:center !important;   /* center the grid tracks */
+    align-content:start !important;
+    justify-items:center !important;     /* center each item in its cell */
+    gap:8px 10px !important;
+    margin:.75rem auto 0 !important;     /* center the container itself */
+    padding:0 4px !important;
   }
   .chart-wrapper .button-container .button-simulation{
     width:100% !important;
-    padding:.6rem 1rem !important;
+    max-width:220px !important;
+    margin:0 !important;
+  }
+  #ai_analysis_btn{
+    grid-column:1 / -1 !important;
+    justify-self:center !important;
+    max-width:320px !important;
+  }
+}
+
+
+/* === Mobile widen stock-info (<=576px) === */
+@media (max-width: 576px){
+  .container{ padding-left:8px !important; padding-right:8px !important; }
+  .card-wrapper{ padding:0.75rem 0.75rem 1rem 0.75rem !important; }
+  /* 讓資訊區更貼邊、視覺更寬 */
+  .stock-info{ margin-left:-2px; margin-right:-2px; }
+  .stock-info h1{ font-size:1.06rem; }
+  .stock-info h3{ font-size:1.02rem; }
+}
+
+
+/* === Mobile v7: stock-info centered & same width as card === */
+@media (max-width: 576px){
+  .stock-info{
+    margin: 0 auto !important;   /* same inline margins as other blocks */
+    text-align: center !important;
+  }
+}
+
+
+/* === Mobile v8: stock-info full width & centered === */
+@media (max-width: 576px){
+  .stock-info{
+    width:100% !important;
+    max-width:100% !important;
+    margin:0 auto !important;
+    padding-left:0 !important;
+    padding-right:0 !important;
+    text-align:center !important;
+    display:block !important;
   }
 }
 
@@ -311,12 +232,10 @@
 <body>
   <button type="button" class="tut-help" data-action="show-tutorial" aria-label="重新查看使用教學" title="使用教學">?</button>
 
-  <!-- 左上角：返回主畫面 -->
   <a href="{{ url_for('main') }}" class="btn-home">Home</a>
 
   <main class="flex-grow-1">
     <div class="container">
-      <!-- 主卡片：走勢 & 操作區 -->
       <div class="card-wrapper">
         <div class="stock-info">
           <h1>當前顯示的股票：{{ stock_code }}</h1>
@@ -332,11 +251,10 @@
             <button id="buy_stock_btn" class="button-simulation">買入</button>
             <button id="sell_stock_btn" class="button-simulation">賣出</button>
             <button id="close_position_btn" class="button-simulation">平倉</button>
-            <button id="ai_analysis_btn" class="button-simulation" >結算與AI分析</button>
+            <button id="ai_analysis_btn" class="button-simulation">結算與AI分析</button>
           </div>
         </div>
 
-        <!-- Loading -->
         <div id="loading">
           <div class="spinner-border text-primary" role="status">
             <span class="visually-hidden">分析中...</span>
@@ -344,13 +262,11 @@
           <p>分析中，請稍候...</p>
         </div>
 
-        <!-- AI 分析結果 -->
         <div id="ai_result">
           <p id="analysis_content"></p>
         </div>
       </div>
 
-      <!-- 下方教學（加入 .table-scroll wrapper，恢復更好的 RWD） -->
       <div class="edu-section">
         <h1>K線組合型態</h1>
         <hr>
@@ -468,7 +384,6 @@
   </main>
 
   <script>
-    // 下一天
     $("#next_day_btn").click(function() {
       $.get("/next_day", function(data) {
         if (!data.error) {
@@ -525,16 +440,11 @@
         });
       });
 
-      // 結算 -> 顯示 AI 分析按鈕
-      // AI 分析（合併版）
       $("#ai_analysis_btn").click(function() {
-        // 先執行結算
         alert("正在結算中...即將分析您的交易成果!");
-
-        // 然後直接進行 AI 分析
         $("#loading").show();
         $("#analysis_content").text("");
-        $("#ai_analysis_btn").hide();
+        $("#ai_analysis_btn").prop("disabled", true);
 
         $.post("/run_ai_analysis", function(data) {
           $("#loading").hide();
@@ -548,7 +458,7 @@
             $("#analysis_content").text("AI 分析失敗！");
           }
 
-          $("#ai_analysis_btn").show();
+          $("#ai_analysis_btn").prop("disabled", false);
         });
       });
     });
@@ -572,7 +482,6 @@
         autoShow: true,
         enableEsc: true
       });
-      // 綁定重看
       document.querySelectorAll('[data-action="show-tutorial"]').forEach(function(el){
         el.addEventListener('click', function(e){
           e.preventDefault(); try{ tutSimulation.clear(); tutSimulation.show(); }catch(_){}
