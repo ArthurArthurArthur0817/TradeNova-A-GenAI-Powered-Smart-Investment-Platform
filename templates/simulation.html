@@ -89,14 +89,10 @@
       background:#fff;
     }
 
-    /* ===== 5) 按鈕列（統一藍色主題、去除橘色）===== */
-    .button-container{
-      display:flex;
-      flex-wrap:wrap;
-      justify-content:center;
-      gap:.6rem;
-      margin-top:1rem;
-    }
+    /* ===== 5) 按鈕列（移除全域布局，避免影響桌機右側直欄）===== */
+    /* 原本的 .button-container 全域布局註解化，改由行動版覆寫控制 */
+    /* .button-container{ display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; margin-top:1rem; } */
+
     .button-simulation{
       appearance:none;
       -webkit-appearance:none;
@@ -179,7 +175,7 @@
       color:#fff;
     }
 
-    /* ===== 8) 下方教學區：讓排版更好看（可保留/調整）===== */
+    /* ===== 8) 下方教學區（桌機版保持不變）===== */
     .edu-section{
       background:rgba(255,255,255,.94);
       border-radius:.8rem;
@@ -234,7 +230,82 @@
   .tut-help{ right:calc(14px + env(safe-area-inset-right)); top:calc(14px + env(safe-area-inset-top)); }
 }
 
-  </style>
+/* ===== Mobile-only overrides: 不影響桌機 ===== */
+@media (max-width: 576px){
+  .container{ padding-left:14px; padding-right:14px; }
+  .card-wrapper{ margin:1rem auto; padding:1rem; }
+
+  /* 擴充股票資訊可讀性 */
+  .stock-info{ text-align:left; }
+  .stock-info h1,
+  .stock-info h3{
+    font-size:1rem;
+    line-height:1.5;
+    word-break:break-word;
+    overflow-wrap:anywhere;
+    margin:.25rem 0;
+  }
+
+  /* 圖片100%寬 */
+  #stock_chart{ width:100%; height:auto; border-radius:.6rem; }
+
+  /* 按鈕移至圖下方，兩欄網格，填滿寬度 */
+  .chart-wrapper .button-container{
+    display:grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap:.5rem .6rem;
+    margin-top:.75rem;
+    justify-items:stretch;
+  }
+  .chart-wrapper .button-container .button-simulation{
+    width:100%;
+    padding:.6rem 1rem;
+  }
+
+  /* 教學表格：加上外層捲動容器的視覺 */
+  .table-scroll{
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    border:1px solid #e6ecf3;
+    border-radius:.5rem;
+    background:#fff;
+  }
+  .table-scroll table{
+    min-width:720px;
+  }
+}
+  
+/* === Mobile fix: force buttons under the K-line chart === */
+@media (max-width: 576px){
+  .chart-wrapper{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+  }
+  #stock_chart{
+    order:1 !important;
+    width:100% !important;
+    height:auto !important;
+    float:none !important;
+    margin:0 !important;
+  }
+  .chart-wrapper .button-container{
+    order:2 !important;
+    float:none !important;
+    width:100% !important;
+    display:grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap:.5rem .6rem;
+    margin-top:.75rem !important;
+    justify-items:stretch !important;
+  }
+  .chart-wrapper .button-container .button-simulation{
+    width:100% !important;
+    padding:.6rem 1rem !important;
+  }
+}
+
+</style>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/tutorial.css') }}">
 </head>
 <body>
@@ -279,12 +350,13 @@
         </div>
       </div>
 
-      <!-- 下方教學（原本內容移到美化後的卡片內） -->
+      <!-- 下方教學（加入 .table-scroll wrapper，恢復更好的 RWD） -->
       <div class="edu-section">
         <h1>K線組合型態</h1>
         <hr>
         <div>
           <h2>陽線</h2>
+          <div class="table-scroll">
           <table>
             <tr>
               <td colspan="2"><h3 class="text-center">大陽線</h3></td>
@@ -317,12 +389,14 @@
               <td>股價大漲之後，多方力道減弱，隨後股價被賣盤拉回，但最終由多方略勝一籌，收盤價仍高於開盤價，上影線的長度表示拉回的程度，上影線越長，代表賣壓越大。</td>
             </tr>
           </table>
+          </div>
         </div>
 
         <br><br>
 
         <div>
           <h2>陰線</h2>
+          <div class="table-scroll">
           <table>
             <tr>
               <td colspan="2"><h3 class="text-center">大陰線</h3></td>
@@ -355,12 +429,14 @@
               <td>股價大漲之後，空方力量慢慢凝聚，隨後賣盤一路賣到最低價作收，上影線的長度表示拉回的程度，上影線越長，代表賣壓越大。</td>
             </tr>
           </table>
+          </div>
         </div>
 
         <br><br>
 
         <div>
           <h2>十字線</h2>
+          <div class="table-scroll">
           <table>
             <tr>
               <td colspan="2"><h3 class="text-center">十字線</h3></td>
@@ -385,6 +461,7 @@
             <p>雖然一開始的買氣很強，推升股價衝到最高點，但隨後因賣壓出現，一路跌至開盤時的價位，並收在最低點，如果倒 T 字線出現在上漲波段，代表股價可能已開始轉弱，當上影線越長、賣壓越沉重。 </p> </td>
             </tr>
           </table>
+          </div>
         </div>
       </div>
     </div>
